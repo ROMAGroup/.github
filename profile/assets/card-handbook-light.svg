@@ -5,9 +5,9 @@
 .go{fill:none;stroke:#c8410b;stroke-width:3;stroke-linecap:square;animation:nudge 2.4s ease-in-out infinite}
 @keyframes nudge{0%,100%{transform:none}50%{transform:translateX(5px)}}
 
-.l{fill:#101318;transform-box:fill-box;transform-origin:left;animation:type 4s cubic-bezier(0.16,1,0.3,1) infinite backwards}
+.l{fill:#101318;transform-box:fill-box;transform-origin:left;animation:type 4s ease-in-out infinite}
 .a{fill:#c8410b}
-@keyframes type{0%{transform:scaleX(0)}20%,96%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes type{0%,72%{transform:scaleX(1)}80%{transform:scaleX(0)}100%{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><rect x="1" y="1" width="598" height="258" rx="16" fill="#fbfaf6" stroke="#d9d2c4" stroke-width="2"/>
 <text class="n" x="36" y="80">Handbook</text>
 <text class="d" x="36" y="122">How every ROMA repo is written,</text><text class="d" x="36" y="148">tested, reviewed and shipped.</text>

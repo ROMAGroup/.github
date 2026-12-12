@@ -5,10 +5,10 @@
 .go{fill:none;stroke:#c8410b;stroke-width:3;stroke-linecap:square;animation:nudge 2.4s ease-in-out infinite}
 @keyframes nudge{0%,100%{transform:none}50%{transform:translateX(5px)}}
 
-.q{fill:#101318;animation:tick 4.2s steps(1) infinite backwards}
+.q{fill:#101318;animation:tick 4.2s ease-in-out infinite}
 .a{fill:#c8410b}
 .o{fill:none;stroke:#d8d1c3;stroke-width:2}
-@keyframes tick{0%{opacity:.12}6%,94%{opacity:1}100%{opacity:.12}}
+@keyframes tick{0%,78%{opacity:1}84%{opacity:.12}100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><rect x="1" y="1" width="598" height="258" rx="16" fill="#fbfaf6" stroke="#d9d2c4" stroke-width="2"/>
 <text class="n" x="36" y="80">AgentEvals</text>
 <text class="d" x="36" y="122">Benchmarks AI agents on studio work</text><text class="d" x="36" y="148">and catches regressions.</text>

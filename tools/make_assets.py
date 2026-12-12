@@ -143,10 +143,10 @@ def motif_agentevals(t):
             cells.append(f'<rect class="{cls}" x="{x}" y="{y}" width="18" height="18" rx="3" '
                          f'style="animation-delay:{(r*7+c)*0.06:.2f}s"/>')
     return "".join(cells), f"""
-.q{{fill:{t['ink']};animation:tick 4.2s steps(1) infinite backwards}}
+.q{{fill:{t['ink']};animation:tick 4.2s ease-in-out infinite}}
 .a{{fill:{t['accent']}}}
 .o{{fill:none;stroke:{t['faint']};stroke-width:2}}
-@keyframes tick{{0%{{opacity:.12}}6%,94%{{opacity:1}}100%{{opacity:.12}}}}
+@keyframes tick{{0%,78%{{opacity:1}}84%{{opacity:.12}}100%{{opacity:1}}}}
 """
 
 
@@ -176,9 +176,9 @@ def motif_handbook(t):
     lines = "".join(f'<rect class="l{" a" if i == 0 else ""}" x="396" y="{72+i*24}" width="{wd}" height="10" rx="3" '
                     f'style="animation-delay:{i*0.4:.1f}s"/>' for i, wd in enumerate(ws))
     return lines, f"""
-.l{{fill:{t['ink']};transform-box:fill-box;transform-origin:left;animation:type 4s {EASE} infinite backwards}}
+.l{{fill:{t['ink']};transform-box:fill-box;transform-origin:left;animation:type 4s ease-in-out infinite}}
 .a{{fill:{t['accent']}}}
-@keyframes type{{0%{{transform:scaleX(0)}}20%,96%{{transform:scaleX(1)}}100%{{transform:scaleX(0)}}}}
+@keyframes type{{0%,72%{{transform:scaleX(1)}}80%{{transform:scaleX(0)}}100%{{transform:scaleX(1)}}}}
 """
 
 
