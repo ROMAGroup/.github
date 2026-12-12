@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="260" viewBox="0 0 600 260" role="img" aria-label="Handbook: How every ROMA repo is written, tested, reviewed and shipped. Open the repository."><title>Handbook: How every ROMA repo is written, tested, reviewed and shipped. Open the repository.</title><style>
+.n{font:800 38px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#f3eee4;letter-spacing:-.01em}
+.d{font:400 18px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#a1abb6}
+.tg{font:700 12px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#a1abb6;letter-spacing:.14em}
+.go{fill:none;stroke:#ff6a2b;stroke-width:3;stroke-linecap:square;animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translateX(5px)}}
+
+.l{fill:#f3eee4;transform-box:fill-box;transform-origin:left;animation:type 4s cubic-bezier(0.16,1,0.3,1) infinite backwards}
+.a{fill:#ff6a2b}
+@keyframes type{0%{transform:scaleX(0)}25%,90%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><rect x="1" y="1" width="598" height="258" rx="16" fill="#0d1116" stroke="#222a33" stroke-width="2"/>
+<text class="n" x="36" y="80">Handbook</text>
+<text class="d" x="36" y="122">How every ROMA repo is written,</text><text class="d" x="36" y="148">tested, reviewed and shipped.</text>
+<rect x="36" y="196" width="207" height="28" rx="6" fill="none" stroke="#222a33" stroke-width="1.5"/>
+<text class="tg" x="50" y="214.5">OPEN SOURCE · BSD-2</text>
+<path class="go" d="M536 210H560M550 200L560 210L550 220"/>
+<g><rect class="l a" x="396" y="72" width="170" height="10" rx="3" style="animation-delay:0.0s"/><rect class="l" x="396" y="96" width="140" height="10" rx="3" style="animation-delay:0.4s"/><rect class="l" x="396" y="120" width="176" height="10" rx="3" style="animation-delay:0.8s"/><rect class="l" x="396" y="144" width="110" height="10" rx="3" style="animation-delay:1.2s"/><rect class="l" x="396" y="168" width="150" height="10" rx="3" style="animation-delay:1.6s"/></g></svg>
