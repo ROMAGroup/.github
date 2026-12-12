@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="260" viewBox="0 0 600 260" role="img" aria-label="SourceControl: Version control built for AI agents. Private files reach the server encrypted. Open the repository."><title>SourceControl: Version control built for AI agents. Private files reach the server encrypted. Open the repository.</title><style>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="260" viewBox="0 0 600 260" role="img" aria-label="SourceControl: Version control built for AI agents. Private files stay encrypted. Open the repository."><title>SourceControl: Version control built for AI agents. Private files stay encrypted. Open the repository.</title><style>
 .n{font:800 38px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#f3eee4;letter-spacing:-.01em}
 .d{font:400 18px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#a1abb6}
 .tg{font:700 12px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#a1abb6;letter-spacing:.14em}
@@ -15,7 +15,7 @@
 @keyframes run{from{transform:translateX(0)}to{transform:translateX(200px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><rect x="1" y="1" width="598" height="258" rx="16" fill="#0d1116" stroke="#222a33" stroke-width="2"/>
 <text class="n" x="36" y="80">SourceControl</text>
-<text class="d" x="36" y="122">Version control built for AI agents.</text><text class="d" x="36" y="148">Private files reach the server encrypted.</text>
+<text class="d" x="36" y="122">Version control built for AI agents.</text><text class="d" x="36" y="148">Private files stay encrypted.</text>
 <rect x="36" y="196" width="178" height="28" rx="6" fill="none" stroke="#222a33" stroke-width="1.5"/>
 <text class="tg" x="50" y="214.5">SOURCE-AVAILABLE</text>
 <path class="go" d="M536 210H560M550 200L560 210L550 220"/>

@@ -146,7 +146,7 @@ def motif_agentevals(t):
 .q{{fill:{t['ink']};animation:tick 4.2s steps(1) infinite backwards}}
 .a{{fill:{t['accent']}}}
 .o{{fill:none;stroke:{t['faint']};stroke-width:2}}
-@keyframes tick{{0%{{opacity:.12}}8%,85%{{opacity:1}}100%{{opacity:.12}}}}
+@keyframes tick{{0%{{opacity:.12}}6%,94%{{opacity:1}}100%{{opacity:.12}}}}
 """
 
 
@@ -178,7 +178,7 @@ def motif_handbook(t):
     return lines, f"""
 .l{{fill:{t['ink']};transform-box:fill-box;transform-origin:left;animation:type 4s {EASE} infinite backwards}}
 .a{{fill:{t['accent']}}}
-@keyframes type{{0%{{transform:scaleX(0)}}25%,90%{{transform:scaleX(1)}}100%{{transform:scaleX(0)}}}}
+@keyframes type{{0%{{transform:scaleX(0)}}20%,96%{{transform:scaleX(1)}}100%{{transform:scaleX(0)}}}}
 """
 
 
@@ -192,7 +192,7 @@ def motif_about(t):
 
 
 CARDS = [
-    ("sourcecontrol", "SourceControl", ["Version control built for AI agents.", "Private files reach the server encrypted."], "SOURCE-AVAILABLE", motif_sourcecontrol),
+    ("sourcecontrol", "SourceControl", ["Version control built for AI agents.", "Private files stay encrypted."], "SOURCE-AVAILABLE", motif_sourcecontrol),
     ("driftlight", "Driftlight", ["Fast 2D fighter on an arena you dig", "and build mid-fight. Practice game."], "SOURCE-AVAILABLE", motif_driftlight),
     ("dashboard", "Dashboard", ["The studio app: notes, meetings, goals", "and milestones in one view."], "OPEN SOURCE · APACHE-2.0", motif_dashboard),
     ("agentevals", "AgentEvals", ["Benchmarks AI agents on studio work", "and catches regressions."], "OPEN SOURCE · BSD-2", motif_agentevals),

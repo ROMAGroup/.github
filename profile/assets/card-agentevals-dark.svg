@@ -8,7 +8,7 @@
 .q{fill:#f3eee4;animation:tick 4.2s steps(1) infinite backwards}
 .a{fill:#ff6a2b}
 .o{fill:none;stroke:#2a333d;stroke-width:2}
-@keyframes tick{0%{opacity:.12}8%,85%{opacity:1}100%{opacity:.12}}
+@keyframes tick{0%{opacity:.12}6%,94%{opacity:1}100%{opacity:.12}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><rect x="1" y="1" width="598" height="258" rx="16" fill="#0d1116" stroke="#222a33" stroke-width="2"/>
 <text class="n" x="36" y="80">AgentEvals</text>
 <text class="d" x="36" y="122">Benchmarks AI agents on studio work</text><text class="d" x="36" y="148">and catches regressions.</text>
