@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="260" viewBox="0 0 600 260" role="img" aria-label="Dashboard: The studio app: notes, meetings, goals and milestones in one view. Open the repository."><title>Dashboard: The studio app: notes, meetings, goals and milestones in one view. Open the repository.</title><style>
-.n{font:800 38px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#101318;letter-spacing:-.01em}
-.d{font:400 18px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#48515b}
-.tg{font:700 12px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#48515b;letter-spacing:.14em}
-.go{fill:none;stroke:#c8410b;stroke-width:3;stroke-linecap:square;animation:nudge 2.4s ease-in-out infinite}
+.n{font:800 38px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#0d0d10;letter-spacing:-.01em}
+.d{font:400 18px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#4f4f56}
+.tg{font:700 12px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#4f4f56;letter-spacing:.14em}
+.go{fill:none;stroke:#d90f24;stroke-width:3;stroke-linecap:square;animation:nudge 2.4s ease-in-out infinite}
 @keyframes nudge{0%,100%{transform:none}50%{transform:translateX(5px)}}
 
-.bar{fill:#101318;transform-box:fill-box;transform-origin:bottom;animation:eq 2.2s ease-in-out infinite alternate}
-.a{fill:#c8410b}
+.bar{fill:#0d0d10;transform-box:fill-box;transform-origin:bottom;animation:eq 2.2s ease-in-out infinite alternate}
+.a{fill:#d90f24}
 @keyframes eq{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><rect x="1" y="1" width="598" height="258" rx="16" fill="#fbfaf6" stroke="#d9d2c4" stroke-width="2"/>
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><rect x="1" y="1" width="598" height="258" rx="16" fill="#ffffff" stroke="#dadadc" stroke-width="2"/>
 <text class="n" x="36" y="80">Dashboard</text>
 <text class="d" x="36" y="122">The studio app: notes, meetings, goals</text><text class="d" x="36" y="148">and milestones in one view.</text>
-<rect x="36" y="196" width="254" height="28" rx="6" fill="none" stroke="#d9d2c4" stroke-width="1.5"/>
+<rect x="36" y="196" width="254" height="28" rx="6" fill="none" stroke="#dadadc" stroke-width="1.5"/>
 <text class="tg" x="50" y="214.5">OPEN SOURCE · APACHE-2.0</text>
 <path class="go" d="M536 210H560M550 200L560 210L550 220"/>
-<g><path d="M384 182H572" stroke="#d8d1c3" stroke-width="3"/><rect class="bar" x="392" y="106" width="12" height="70" rx="2" style="animation-delay:0.00s;animation-duration:2.4s"/><rect class="bar" x="412" y="120" width="12" height="56" rx="2" style="animation-delay:0.12s;animation-duration:2.2s"/><rect class="bar" x="432" y="76" width="12" height="100" rx="2" style="animation-delay:0.24s;animation-duration:2.4s"/><rect class="bar" x="452" y="128" width="12" height="48" rx="2" style="animation-delay:0.36s;animation-duration:2.4s"/><rect class="bar" x="472" y="76" width="12" height="100" rx="2" style="animation-delay:0.48s;animation-duration:2.1s"/><rect class="bar" x="492" y="107" width="12" height="69" rx="2" style="animation-delay:0.60s;animation-duration:2.0s"/><rect class="bar a" x="512" y="76" width="12" height="100" rx="2" style="animation-delay:0.72s;animation-duration:2.3s"/><rect class="bar" x="532" y="66" width="12" height="110" rx="2" style="animation-delay:0.84s;animation-duration:2.3s"/><rect class="bar" x="552" y="117" width="12" height="59" rx="2" style="animation-delay:0.96s;animation-duration:2.0s"/></g></svg>
+<g><path d="M384 182H572" stroke="#dcdcdf" stroke-width="3"/><rect class="bar" x="392" y="106" width="12" height="70" rx="2" style="animation-delay:0.00s;animation-duration:2.4s"/><rect class="bar" x="412" y="120" width="12" height="56" rx="2" style="animation-delay:0.12s;animation-duration:2.2s"/><rect class="bar" x="432" y="76" width="12" height="100" rx="2" style="animation-delay:0.24s;animation-duration:2.4s"/><rect class="bar" x="452" y="128" width="12" height="48" rx="2" style="animation-delay:0.36s;animation-duration:2.4s"/><rect class="bar" x="472" y="76" width="12" height="100" rx="2" style="animation-delay:0.48s;animation-duration:2.1s"/><rect class="bar" x="492" y="107" width="12" height="69" rx="2" style="animation-delay:0.60s;animation-duration:2.0s"/><rect class="bar a" x="512" y="76" width="12" height="100" rx="2" style="animation-delay:0.72s;animation-duration:2.3s"/><rect class="bar" x="532" y="66" width="12" height="110" rx="2" style="animation-delay:0.84s;animation-duration:2.3s"/><rect class="bar" x="552" y="117" width="12" height="59" rx="2" style="animation-delay:0.96s;animation-duration:2.0s"/></g></svg>

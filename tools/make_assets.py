@@ -12,10 +12,10 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent.parent / "profile" / "assets"
 
 THEMES = {
-    "dark": dict(bg="#07090c", panel="#0d1116", edge="#222a33", ink="#f3eee4",
-                 muted="#a1abb6", faint="#2a333d", accent="#ff6a2b", glow=0.42),
-    "light": dict(bg="#f5f2eb", panel="#fbfaf6", edge="#d9d2c4", ink="#101318",
-                  muted="#48515b", faint="#d8d1c3", accent="#c8410b", glow=0.22),
+    "dark": dict(bg="#08080a", panel="#0e0e11", edge="#26262b", ink="#f5f5f3",
+                 muted="#a7a7ad", faint="#2c2c32", accent="#ff2e3f", glow=0.40),
+    "light": dict(bg="#f6f6f5", panel="#ffffff", edge="#dadadc", ink="#0d0d10",
+                  muted="#4f4f56", faint="#dcdcdf", accent="#d90f24", glow=0.16),
 }
 
 SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
