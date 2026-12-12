@@ -37,71 +37,83 @@ def svg(w, h, title, css, body):
             f'<title>{title}</title><style>{css}{RM}</style>{body}</svg>\n')
 
 
-# Wordmark: heavy, extended, chamfered capitals drawn as paths (no font).
-# Units: cap height 160. Each entry is (width, outer path, counter paths).
-LETTERS = [
-    (150, "M0 0H112L150 38V78L124 100L150 160H108L86 110H38V160H0Z",
-     ["M38 36H100L112 48V66L100 76H38Z"]),
-    (160, "M38 0H122L160 38V122L122 160H38L0 122V38Z",
-     ["M54 38H106L122 54V106L106 122H54L38 106V54Z"]),
-    (190, "M0 160V0H44L95 70L146 0H190V160H152V62L95 138L38 62V160Z", []),
-    (160, "M0 160V38L38 0H122L160 38V160H122V108H38V160Z",
-     ["M38 54L54 38H106L122 54V72H38Z"]),
-]
-A_BAR = (38, 72, 84, 36)  # x, y, w, h inside the A: the red crossbar
+# Wordmark: heavy geometric capitals drawn as paths (no font), cut by a red
+# blade between O and M. Units: cap height 100. (width, path)
+GLYPHS2 = {
+    "R": (96, "M0 0H60A33 33 0 0 1 60 66H62L96 100H64L32 66H26V100H0Z"
+              "M26 24H60A9 9 0 0 1 60 42H26Z"),
+    "O": (100, "M50 0A50 50 0 1 1 49.99 0ZM50 26A24 24 0 1 0 50.01 26Z"),
+    "M": (120, "M0 100V0H28L60 50L92 0H120V100H94V44L68 84H52L26 44V100Z"),
+    "A": (104, "M0 100L38 0H66L104 100H76L69 80H35L28 100ZM42 58H62L52 30Z"),
+}
+
+OM_GAP = 44  # wider gap where the blade cuts
 
 
 def hero(t):
     w, h = 1200, 440
-    gap, scale = 30, 1.0
-    total = sum(lw for lw, _, _ in LETTERS) + gap * (len(LETTERS) - 1)
-    x0, y0 = (w - total) / 2, 92
-    groups, x = [], x0
-    for i, (lw, outer, holes) in enumerate(LETTERS):
-        d = outer + "".join(holes)
-        groups.append(f'<g class="l" style="animation-delay:{0.95 + i*0.09:.2f}s">'
-                      f'<path transform="translate({x:.0f} {y0})" d="{d}" fill-rule="evenodd"/></g>')
-        ax = x
-        x += lw + gap
-    bx, by, bw, bh = A_BAR
-    bar = f'<rect class="bar" x="{ax+bx:.0f}" y="{y0+by}" width="{bw}" height="{bh}"/>'
-    clip = "".join(f'<path transform="translate({xx:.0f} {y0})" d="{o}{"".join(hs)}" fill-rule="evenodd"/>'
-                   for xx, (lw, o, hs) in zip(
-                       [x0 + sum(L[0] for L in LETTERS[:i]) + gap * i for i in range(len(LETTERS))], LETTERS))
-    ty = y0 + 160 + 44
+    k, gap = 1.62, 20             # scale and letter gap (units)
+    widths = [GLYPHS2[c][0] for c in "ROMA"]
+    total = (sum(widths) + gap * 2 + OM_GAP) * k
+    x0, y0 = (w - total) / 2, 96
+    xs, x = [], x0
+    for i, wd in enumerate(widths):
+        xs.append(x)
+        x += (wd + (OM_GAP if i == 1 else gap)) * k
+    letters = "".join(f'<path transform="translate({xx:.1f} {y0}) scale({k})" d="{GLYPHS2[c][1]}" fill-rule="evenodd"/>'
+                      for xx, c in zip(xs, "ROMA"))
+    # The blade: a slanted band in the O|M gap, longer than the letters.
+    gx = xs[2] - OM_GAP * k / 2   # centre of the O|M gap
+    top, bot = y0 - 38, y0 + 100 * k + 24
+    lean, bw, cut = 30, 20, 7     # horizontal lean, blade width, clear space
+    tx, bx = gx + lean, gx - lean
+    blade = f"M{tx - bw/2:.1f} {top}H{tx + bw/2:.1f}L{bx + bw/2:.1f} {bot}H{bx - bw/2:.1f}Z"
+    lclip = f"M0 0H{tx - bw/2 - cut:.1f}L{bx - bw/2 - cut:.1f} {h}H0Z"
+    rclip = f"M{tx + bw/2 + cut:.1f} 0H{w}V{h}H{bx + bw/2 + cut:.1f}Z"
+    flash_op = 0.18 if t["ink"].lower() > "#8" else 0.0
+    ty = y0 + 100 * k + 62
     css = f"""
-.l{{fill:{t['ink']};animation:land .9s {EASE} backwards}}
-.bar{{fill:{t['accent']};transform-box:fill-box;transform-origin:left;animation:punch .45s cubic-bezier(.7,0,.2,1) 1.45s backwards}}
-.trk{{fill:{t['faint']};animation:fadeout .5s ease-in 1.2s forwards}}
-.fill{{fill:{t['accent']};transform-box:fill-box;transform-origin:left;animation:ramp 1s cubic-bezier(.75,0,.25,1) .1s backwards,shrink .5s cubic-bezier(.7,0,.2,1) 1.2s forwards}}
-.g{{animation:flash 1.6s ease-out .95s backwards}}
-.sw{{animation:sweep 1.1s cubic-bezier(.6,0,.4,1) 1.9s backwards}}
-.cap{{font:800 22px {SANS};fill:{t['ink']};letter-spacing:.42em;animation:up .7s {EASE} 1.6s backwards}}
-.sub{{font:600 14px {SANS};fill:{t['muted']};letter-spacing:.5em;animation:up .7s {EASE} 1.75s backwards}}
-@keyframes land{{from{{opacity:0;transform:translateY(26px) scale(1.02);filter:blur(10px)}}to{{opacity:1;transform:none;filter:blur(0)}}}}
-@keyframes punch{{from{{transform:scaleX(0)}}}}
-@keyframes ramp{{from{{transform:scaleX(0)}}}}
-@keyframes shrink{{to{{transform:scaleX(0);opacity:0}}}}
-@keyframes fadeout{{to{{opacity:0}}}}
-@keyframes flash{{0%{{opacity:0}}15%{{opacity:1}}100%{{opacity:.55}}}}
-@keyframes sweep{{from{{transform:translateX(-400px)}}to{{transform:translateX(1500px)}}}}
-@keyframes up{{from{{opacity:0;transform:translateY(10px)}}}}
-@media (prefers-reduced-motion:reduce){{.trk,.fill{{display:none}}.sw{{display:none}}}}
+.word{{fill:{t['ink']}}}
+.lh{{animation:inl .9s {EASE} .62s backwards}}
+.rh{{animation:inr .9s {EASE} .62s backwards}}
+.shake{{animation:shake .32s linear .6s}}
+.blade{{fill:{t['accent']};transform-box:fill-box;transform-origin:top;animation:strike .55s cubic-bezier(.9,0,.6,1) .08s backwards}}
+.g{{transform-box:fill-box;transform-origin:center;animation:charge 1.6s cubic-bezier(.7,0,.3,1) backwards}}
+.fl{{fill:{t['accent']};opacity:0;animation:flash .5s ease-out .6s}}
+.wh{{fill:#fff;opacity:0;animation:flash2 .35s ease-out .6s}}
+.sw{{animation:sweep 1s cubic-bezier(.6,0,.4,1) 1.5s backwards}}
+.cap{{font:800 21px {SANS};fill:{t['ink']};letter-spacing:.42em;animation:track 1s {EASE} 1.05s backwards}}
+.sub{{font:600 14px {SANS};fill:{t['muted']};letter-spacing:.5em;animation:fade .8s ease-out 1.35s backwards}}
+@keyframes strike{{from{{transform:scaleY(0)}}}}
+@keyframes inl{{from{{transform:translateX(-90px);opacity:0;filter:blur(14px)}}}}
+@keyframes inr{{from{{transform:translateX(90px);opacity:0;filter:blur(14px)}}}}
+@keyframes shake{{0%,100%{{transform:none}}20%{{transform:translate(-5px,3px)}}40%{{transform:translate(4px,-3px)}}60%{{transform:translate(-3px,2px)}}80%{{transform:translate(2px,-1px)}}}}
+@keyframes charge{{0%{{opacity:0;transform:scale(.4)}}40%{{opacity:.35;transform:scale(.7)}}45%{{opacity:1;transform:scale(1.15)}}100%{{opacity:.6;transform:none}}}}
+@keyframes flash{{0%{{opacity:.22}}100%{{opacity:0}}}}
+@keyframes flash2{{0%{{opacity:{flash_op}}}100%{{opacity:0}}}}
+@keyframes sweep{{from{{transform:translateX(-300px)}}to{{transform:translateX(1500px)}}}}
+@keyframes track{{from{{opacity:0;letter-spacing:1.1em}}}}
+@keyframes fade{{from{{opacity:0}}}}
 """
     body = f"""<defs>
 <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="{t['accent']}" stop-opacity="{t['glow']}"/><stop offset="1" stop-color="{t['accent']}" stop-opacity="0"/></radialGradient>
-<linearGradient id="band" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<clipPath id="word">{clip}</clipPath>
+<linearGradient id="band" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="lc"><path d="{lclip}"/></clipPath>
+<clipPath id="rc"><path d="{rclip}"/></clipPath>
+<clipPath id="wc">{letters}</clipPath>
 </defs>
 <rect width="{w}" height="{h}" rx="18" fill="{t['bg']}"/>
-<ellipse class="g" cx="{w/2}" cy="{y0+80}" rx="520" ry="200" fill="url(#glow)"/>
-<rect class="trk" x="{x0:.0f}" y="{y0+78}" width="{total}" height="4"/>
-<rect class="fill" x="{x0:.0f}" y="{y0+78}" width="{total}" height="4"/>
-{''.join(groups)}
-{bar}
-<g clip-path="url(#word)"><rect class="sw" x="0" y="{y0-10}" width="180" height="180" fill="url(#band)" transform="skewX(-20)" opacity="{0.55 if t['ink'] != '#0d0d10' else 0.0}"/></g>
-<text class="cap" x="{w/2 + 9}" y="{ty+28}" text-anchor="middle">AGENT-LED GAME DEVELOPMENT STUDIO</text>
-<text class="sub" x="{w/2 + 7}" y="{ty+62}" text-anchor="middle">TEXAS</text>
+<ellipse class="g" cx="{gx:.0f}" cy="{y0+81}" rx="540" ry="210" fill="url(#glow)"/>
+<g class="shake">
+<g class="word" clip-path="url(#lc)"><g class="lh">{letters}</g></g>
+<g class="word" clip-path="url(#rc)"><g class="rh">{letters}</g></g>
+<path class="blade" d="{blade}"/>
+<g clip-path="url(#wc)"><rect class="sw" x="0" y="{y0-20}" width="160" height="{100*k+40:.0f}" fill="url(#band)" transform="skewX(-17)" opacity="{0.5 if flash_op else 0}"/></g>
+</g>
+<rect class="fl" width="{w}" height="{h}" rx="18"/>
+<rect class="wh" width="{w}" height="{h}" rx="18"/>
+<text class="cap" x="{w/2 + 9}" y="{ty}" text-anchor="middle">AGENT-LED GAME DEVELOPMENT STUDIO</text>
+<text class="sub" x="{w/2 + 7}" y="{ty+34}" text-anchor="middle">TEXAS</text>
 """
     return svg(w, h, "ROMA, agent-led game development studio, Texas", css, body)
 
