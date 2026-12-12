@@ -1,27 +1,12 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" width="100%" alt="ROMA, an agent-led game development studio, spelled in blocks that drop into place. We build our own game development system, then our games.">
-</picture>
+<p align="center">
+<a href="https://github.com/ROMAGroup/About"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="100%" alt="ROMA, agent-led game development studio, Texas"></picture></a>
+</p>
 
-**ROMA is an agent-led game development studio in Texas.** We are building
-our own game development system first, and then making games with it, from
-small ones up to the largest scale. Every change is tested and reviewed
-before it lands.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/system-dark.svg">
-  <img src="assets/system-light.svg" width="100%" alt="The system (SourceControl, Dashboard, AgentEvals and the Handbook) feeds the games: Driftlight first, then games of every size.">
-</picture>
-
-### What we're building
-
-| Repository | What it is |
-|---|---|
-| [**SourceControl**](https://github.com/ROMAGroup/SourceControl) | Our own version control, built for AI agents first. Public repositories can hold private work, encrypted before it leaves the machine. |
-| [**Dashboard**](https://github.com/ROMAGroup/Dashboard) | The studio's app: notes, meetings, goals and milestones, combined in one view for each team. |
-| [**AgentEvals**](https://github.com/ROMAGroup/AgentEvals) | Measures how well AI agents do studio work, compares models and catches regressions. |
-| [**Driftlight**](https://github.com/ROMAGroup/Driftlight) | Our practice game: a fast 2D fighter on an arena of blocks you dig and build mid-fight, on its own small engine. |
-| [**DevelopmentHandbook**](https://github.com/ROMAGroup/DevelopmentHandbook) | How we build: the standards every repository follows. |
-| [**About**](https://github.com/ROMAGroup/About) | Who we are, what we're building and why. |
-
-All of our code is public. Studio data, keys and server details never go in a repository.
+<p align="center">
+<a href="https://github.com/ROMAGroup/SourceControl"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-sourcecontrol-dark.svg"><img src="assets/card-sourcecontrol-light.svg" width="49%" alt="SourceControl: version control built for AI agents; private files stay encrypted. Source-available."></picture></a>
+<a href="https://github.com/ROMAGroup/Driftlight"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-driftlight-dark.svg"><img src="assets/card-driftlight-light.svg" width="49%" alt="Driftlight: fast 2D fighter on an arena you dig and build mid-fight. Source-available."></picture></a>
+<a href="https://github.com/ROMAGroup/Dashboard"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-dashboard-dark.svg"><img src="assets/card-dashboard-light.svg" width="49%" alt="Dashboard: the studio app. Open source, Apache-2.0."></picture></a>
+<a href="https://github.com/ROMAGroup/AgentEvals"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-agentevals-dark.svg"><img src="assets/card-agentevals-light.svg" width="49%" alt="AgentEvals: benchmarks AI agents on studio work. Open source, BSD-2."></picture></a>
+<a href="https://github.com/ROMAGroup/DevelopmentHandbook"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-handbook-dark.svg"><img src="assets/card-handbook-light.svg" width="49%" alt="Handbook: how every ROMA repo is built. Open source, BSD-2."></picture></a>
+<a href="https://github.com/ROMAGroup/About"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-about-dark.svg"><img src="assets/card-about-light.svg" width="49%" alt="About: what ROMA is, its priorities and decisions. Open source, BSD-2."></picture></a>
+</p>

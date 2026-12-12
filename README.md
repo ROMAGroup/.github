@@ -3,7 +3,7 @@
 ROMAGroup's organization settings. `profile/README.md` is the page shown on
 https://github.com/ROMAGroup.
 
-The animated pictures in `profile/assets/` are written by
+The animated pictures (a hero and one linked card per repo) in `profile/assets/` are written by
 `python3 tools/make_assets.py` (standard library only). Edit the script, not
 the SVGs. Each SVG is self-contained (CSS animation, system fonts, no
 scripts or external files) because GitHub shows README images through
