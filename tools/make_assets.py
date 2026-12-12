@@ -20,7 +20,7 @@ THEMES = {
 
 SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
 EASE = "cubic-bezier(0.16,1,0.3,1)"
-RM = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
+RM = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"  # final frame only
 
 # Heavy block letters, two cells thick, drawn for this wordmark.
 GLYPHS = {
@@ -37,62 +37,73 @@ def svg(w, h, title, css, body):
             f'<title>{title}</title><style>{css}{RM}</style>{body}</svg>\n')
 
 
+# Wordmark: heavy, extended, chamfered capitals drawn as paths (no font).
+# Units: cap height 160. Each entry is (width, outer path, counter paths).
+LETTERS = [
+    (150, "M0 0H112L150 38V78L124 100L150 160H108L86 110H38V160H0Z",
+     ["M38 36H100L112 48V66L100 76H38Z"]),
+    (160, "M38 0H122L160 38V122L122 160H38L0 122V38Z",
+     ["M54 38H106L122 54V106L106 122H54L38 106V54Z"]),
+    (190, "M0 160V0H44L95 70L146 0H190V160H152V62L95 138L38 62V160Z", []),
+    (160, "M0 160V38L38 0H122L160 38V160H122V108H38V160Z",
+     ["M38 54L54 38H106L122 54V72H38Z"]),
+]
+A_BAR = (38, 72, 84, 36)  # x, y, w, h inside the A: the red crossbar
+
+
 def hero(t):
-    w, h, cell = 1200, 460, 30
-    widths = [len(GLYPHS[c][0]) for c in "ROMA"]
-    total = (sum(widths) + 3) * cell
-    x0, y0 = (w - total) // 2, 74
-    cells, col0 = [], 0
-    for letter in "ROMA":
-        for r, row in enumerate(GLYPHS[letter]):
-            for c, bit in enumerate(row):
-                if bit == "1":
-                    col = col0 + c
-                    d = 0.1 + col * 0.035 + (6 - r) * 0.03
-                    cells.append((x0 + col * cell, y0 + r * cell, d))
-        col0 += len(GLYPHS[letter][0]) + 1
-    s = cell + 0.6  # overlap hides seams between blocks
-    base = "".join(f'<rect class="b" x="{x}" y="{y}" width="{s}" height="{s}" style="animation-delay:{d:.2f}s"/>'
-                   for x, y, d in cells)
-    clip = "".join(f'<rect x="{x}" y="{y}" width="{s}" height="{s}"/>' for x, y, _ in cells)
-    rnd = random.Random(7)
-    embers = "".join(
-        f'<rect class="e" x="{rnd.randint(60, w-60)}" y="{rnd.randint(300, 430)}" width="{sz}" height="{sz}" '
-        f'style="animation-duration:{rnd.uniform(4,7):.1f}s;animation-delay:{rnd.uniform(0,6):.1f}s"/>'
-        for sz in [rnd.choice([4, 5, 6, 8]) for _ in range(30)])
-    k, m = 26, 22  # corner bracket inset and length
-    br = (f'M{k} {k+m}V{k}H{k+m} M{w-k-m} {k}H{w-k}V{k+m} '
-          f'M{w-k} {h-k-m}V{h-k}H{w-k-m} M{k+m} {h-k}H{k}V{h-k-m}')
-    yb = y0 + 7 * cell
+    w, h = 1200, 440
+    gap, scale = 30, 1.0
+    total = sum(lw for lw, _, _ in LETTERS) + gap * (len(LETTERS) - 1)
+    x0, y0 = (w - total) / 2, 92
+    groups, x = [], x0
+    for i, (lw, outer, holes) in enumerate(LETTERS):
+        d = outer + "".join(holes)
+        groups.append(f'<g class="l" style="animation-delay:{0.95 + i*0.09:.2f}s">'
+                      f'<path transform="translate({x:.0f} {y0})" d="{d}" fill-rule="evenodd"/></g>')
+        ax = x
+        x += lw + gap
+    bx, by, bw, bh = A_BAR
+    bar = f'<rect class="bar" x="{ax+bx:.0f}" y="{y0+by}" width="{bw}" height="{bh}"/>'
+    clip = "".join(f'<path transform="translate({xx:.0f} {y0})" d="{o}{"".join(hs)}" fill-rule="evenodd"/>'
+                   for xx, (lw, o, hs) in zip(
+                       [x0 + sum(L[0] for L in LETTERS[:i]) + gap * i for i in range(len(LETTERS))], LETTERS))
+    ty = y0 + 160 + 44
     css = f"""
-.b{{fill:{t['ink']};animation:slam .6s {EASE} backwards}}
-.sw{{animation:sweep 6s cubic-bezier(.6,0,.4,1) 1.6s infinite backwards}}
-.g{{animation:pulse 5s ease-in-out infinite}}
-.e{{fill:{t['accent']};opacity:0;animation:rise 5s linear infinite}}
-.br{{fill:none;stroke:{t['accent']};stroke-width:3;animation:in .8s ease-out 1.2s backwards}}
-.cap{{font:800 24px {SANS};fill:{t['ink']};letter-spacing:.32em;animation:in .8s ease-out 1.1s backwards}}
-.sub{{font:600 15px {SANS};fill:{t['muted']};letter-spacing:.42em;animation:in .8s ease-out 1.3s backwards}}
-@keyframes slam{{from{{transform:translateY(-60px);opacity:0}}60%{{opacity:1}}}}
-@keyframes sweep{{0%{{transform:translateX(-500px)}}55%,100%{{transform:translateX(1400px)}}}}
-@keyframes pulse{{0%,100%{{opacity:.55}}50%{{opacity:1}}}}
-@keyframes rise{{0%{{opacity:0;transform:translateY(0)}}15%{{opacity:.9}}100%{{opacity:0;transform:translateY(-160px)}}}}
-@keyframes in{{from{{opacity:0}}}}
+.l{{fill:{t['ink']};animation:land .9s {EASE} backwards}}
+.bar{{fill:{t['accent']};transform-box:fill-box;transform-origin:left;animation:punch .45s cubic-bezier(.7,0,.2,1) 1.45s backwards}}
+.trk{{fill:{t['faint']};animation:fadeout .5s ease-in 1.2s forwards}}
+.fill{{fill:{t['accent']};transform-box:fill-box;transform-origin:left;animation:ramp 1s cubic-bezier(.75,0,.25,1) .1s backwards,shrink .5s cubic-bezier(.7,0,.2,1) 1.2s forwards}}
+.g{{animation:flash 1.6s ease-out .95s backwards}}
+.sw{{animation:sweep 1.1s cubic-bezier(.6,0,.4,1) 1.9s backwards}}
+.cap{{font:800 22px {SANS};fill:{t['ink']};letter-spacing:.42em;animation:up .7s {EASE} 1.6s backwards}}
+.sub{{font:600 14px {SANS};fill:{t['muted']};letter-spacing:.5em;animation:up .7s {EASE} 1.75s backwards}}
+@keyframes land{{from{{opacity:0;transform:translateY(26px) scale(1.02);filter:blur(10px)}}to{{opacity:1;transform:none;filter:blur(0)}}}}
+@keyframes punch{{from{{transform:scaleX(0)}}}}
+@keyframes ramp{{from{{transform:scaleX(0)}}}}
+@keyframes shrink{{to{{transform:scaleX(0);opacity:0}}}}
+@keyframes fadeout{{to{{opacity:0}}}}
+@keyframes flash{{0%{{opacity:0}}15%{{opacity:1}}100%{{opacity:.55}}}}
+@keyframes sweep{{from{{transform:translateX(-400px)}}to{{transform:translateX(1500px)}}}}
+@keyframes up{{from{{opacity:0;transform:translateY(10px)}}}}
+@media (prefers-reduced-motion:reduce){{.trk,.fill{{display:none}}.sw{{display:none}}}}
 """
     body = f"""<defs>
 <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="{t['accent']}" stop-opacity="{t['glow']}"/><stop offset="1" stop-color="{t['accent']}" stop-opacity="0"/></radialGradient>
-<linearGradient id="band" x1="0" x2="1"><stop offset="0" stop-color="{t['accent']}" stop-opacity="0"/><stop offset=".5" stop-color="{t['accent']}"/><stop offset="1" stop-color="{t['accent']}" stop-opacity="0"/></linearGradient>
+<linearGradient id="band" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <clipPath id="word">{clip}</clipPath>
 </defs>
 <rect width="{w}" height="{h}" rx="18" fill="{t['bg']}"/>
-<ellipse class="g" cx="{w/2}" cy="{y0+105}" rx="560" ry="230" fill="url(#glow)"/>
-{embers}
-<g>{base}</g>
-<g clip-path="url(#word)"><rect class="sw" x="0" y="{y0-20}" width="260" height="{7*cell+40}" fill="url(#band)" transform="skewX(-18)"/></g>
-<path class="br" d="{br}"/>
-<text class="cap" x="{w/2}" y="{yb+72}" text-anchor="middle">AGENT-LED GAME DEVELOPMENT STUDIO</text>
-<text class="sub" x="{w/2}" y="{yb+108}" text-anchor="middle">TEXAS</text>
+<ellipse class="g" cx="{w/2}" cy="{y0+80}" rx="520" ry="200" fill="url(#glow)"/>
+<rect class="trk" x="{x0:.0f}" y="{y0+78}" width="{total}" height="4"/>
+<rect class="fill" x="{x0:.0f}" y="{y0+78}" width="{total}" height="4"/>
+{''.join(groups)}
+{bar}
+<g clip-path="url(#word)"><rect class="sw" x="0" y="{y0-10}" width="180" height="180" fill="url(#band)" transform="skewX(-20)" opacity="{0.55 if t['ink'] != '#0d0d10' else 0.0}"/></g>
+<text class="cap" x="{w/2 + 9}" y="{ty+28}" text-anchor="middle">AGENT-LED GAME DEVELOPMENT STUDIO</text>
+<text class="sub" x="{w/2 + 7}" y="{ty+62}" text-anchor="middle">TEXAS</text>
 """
-    return svg(w, h, "ROMA, agent-led game development studio", css, body)
+    return svg(w, h, "ROMA, agent-led game development studio, Texas", css, body)
 
 
 # --- Repo cards -------------------------------------------------------------
