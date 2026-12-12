@@ -13,9 +13,9 @@ OUT = Path(__file__).resolve().parent.parent / "profile" / "assets"
 
 THEMES = {
     "dark": dict(bg="#08080a", panel="#0e0e11", edge="#26262b", ink="#f5f5f3",
-                 muted="#a7a7ad", faint="#2c2c32", accent="#ff2e3f", glow=0.40),
+                 muted="#a7a7ad", faint="#2c2c32", accent="#ff2e3f", glow=0.40, mote="#ffffff"),
     "light": dict(bg="#f6f6f5", panel="#ffffff", edge="#dadadc", ink="#0d0d10",
-                  muted="#4f4f56", faint="#dcdcdf", accent="#d90f24", glow=0.16),
+                  muted="#4f4f56", faint="#dcdcdf", accent="#d90f24", glow=0.16, mote="#8a8a92"),
 }
 
 SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
@@ -50,6 +50,27 @@ GLYPHS2 = {
 OM_GAP = 44  # wider gap where the blade cuts
 
 
+def motes(t, w, h, n=46, seed=7):
+    """Light motes that drift up behind the wordmark and never stop, so the
+    hero keeps moving after its reveal. Each loops on its own period with a
+    negative delay, so the field is already full when it fades in. Mostly
+    soft points in the ink colour, a few red embers near the blade."""
+    rnd = random.Random(seed)
+    out = []
+    for i in range(n):
+        red = i % 4 == 0
+        x = rnd.uniform(40, w - 40) if not red else rnd.gauss(w / 2, 150)
+        y = rnd.uniform(h * 0.25, h - 20)
+        r = rnd.choice([1.1, 1.4, 1.8, 2.4, 3.2])
+        dur = rnd.uniform(9, 17)
+        kind = rnd.randrange(3)
+        op = rnd.uniform(0.35, 0.8) if r < 2 else rnd.uniform(0.2, 0.45)
+        fill = "url(#me)" if red else "url(#mi)"
+        out.append(f'<circle class="m m{kind}" cx="{x:.0f}" cy="{y:.0f}" r="{r * 2.2:.1f}" fill="{fill}" '
+                   f'fill-opacity="{op:.2f}" style="animation-duration:{dur:.1f}s;animation-delay:-{rnd.uniform(0, dur):.1f}s"/>')
+    return "".join(out)
+
+
 def hero(t):
     w, h = 1200, 440
     k, gap = 1.62, 20             # scale and letter gap (units)
@@ -78,7 +99,11 @@ def hero(t):
 .rh{{animation:inr .9s {EASE} .62s backwards}}
 .shake{{animation:shake .32s linear .6s}}
 .blade{{fill:{t['accent']};transform-box:fill-box;transform-origin:top;animation:strike .55s cubic-bezier(.9,0,.6,1) .08s backwards}}
-.g{{transform-box:fill-box;transform-origin:center;animation:charge 1.6s cubic-bezier(.7,0,.3,1) backwards}}
+.g{{transform-box:fill-box;transform-origin:center;animation:charge 1.6s cubic-bezier(.7,0,.3,1) backwards,breathe 7s ease-in-out 1.6s infinite}}
+.ml{{animation:fade 2.4s ease-out 1.2s backwards}}
+.m{{animation:m0 12s linear infinite}}
+.m1{{animation-name:m1}}
+.m2{{animation-name:m2}}
 .fl{{fill:{t['accent']};opacity:0;animation:flash .5s ease-out .6s}}
 .wh{{fill:#fff;opacity:0;animation:flash2 .35s ease-out .6s}}
 .sw{{animation:sweep 1s cubic-bezier(.6,0,.4,1) 1.5s backwards}}
@@ -94,6 +119,10 @@ def hero(t):
 @keyframes sweep{{from{{transform:translateX(-300px)}}to{{transform:translateX(1500px)}}}}
 @keyframes track{{from{{opacity:0;letter-spacing:1.1em}}}}
 @keyframes fade{{from{{opacity:0}}}}
+@keyframes breathe{{0%,100%{{opacity:.6;transform:none}}50%{{opacity:.85;transform:scale(1.04)}}}}
+@keyframes m0{{0%{{transform:translate(0,0);opacity:0}}20%,75%{{opacity:1}}100%{{transform:translate(18px,-140px);opacity:0}}}}
+@keyframes m1{{0%{{transform:translate(0,0);opacity:0}}25%,70%{{opacity:1}}50%{{transform:translate(-14px,-80px)}}100%{{transform:translate(6px,-170px);opacity:0}}}}
+@keyframes m2{{0%{{transform:translate(0,0);opacity:0}}30%,80%{{opacity:1}}100%{{transform:translate(-22px,-110px);opacity:0}}}}
 """
     body = f"""<defs>
 <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="{t['accent']}" stop-opacity="{t['glow']}"/><stop offset="1" stop-color="{t['accent']}" stop-opacity="0"/></radialGradient>
@@ -101,9 +130,12 @@ def hero(t):
 <clipPath id="lc"><path d="{lclip}"/></clipPath>
 <clipPath id="rc"><path d="{rclip}"/></clipPath>
 <clipPath id="wc">{letters}</clipPath>
+<radialGradient id="mi"><stop offset="0" stop-color="{t['mote']}"/><stop offset=".35" stop-color="{t['mote']}" stop-opacity=".55"/><stop offset="1" stop-color="{t['mote']}" stop-opacity="0"/></radialGradient>
+<radialGradient id="me"><stop offset="0" stop-color="{t['accent']}"/><stop offset=".35" stop-color="{t['accent']}" stop-opacity=".6"/><stop offset="1" stop-color="{t['accent']}" stop-opacity="0"/></radialGradient>
 </defs>
 <rect width="{w}" height="{h}" rx="18" fill="{t['bg']}"/>
 <ellipse class="g" cx="{gx:.0f}" cy="{y0+81}" rx="540" ry="210" fill="url(#glow)"/>
+<g class="ml">{motes(t, w, h)}</g>
 <g class="shake">
 <g class="word" clip-path="url(#lc)"><g class="lh">{letters}</g></g>
 <g class="word" clip-path="url(#rc)"><g class="rh">{letters}</g></g>
