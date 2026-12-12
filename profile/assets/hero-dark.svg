@@ -1,33 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-label="ROMA, agent-led game development studio, Texas"><title>ROMA, agent-led game development studio, Texas</title><style>
-.l{fill:#f5f5f3;animation:land .9s cubic-bezier(0.16,1,0.3,1) backwards}
-.bar{fill:#ff2e3f;transform-box:fill-box;transform-origin:left;animation:punch .45s cubic-bezier(.7,0,.2,1) 1.45s backwards}
-.trk{fill:#2c2c32;animation:fadeout .5s ease-in 1.2s forwards}
-.fill{fill:#ff2e3f;transform-box:fill-box;transform-origin:left;animation:ramp 1s cubic-bezier(.75,0,.25,1) .1s backwards,shrink .5s cubic-bezier(.7,0,.2,1) 1.2s forwards}
-.g{animation:flash 1.6s ease-out .95s backwards}
-.sw{animation:sweep 1.1s cubic-bezier(.6,0,.4,1) 1.9s backwards}
-.cap{font:800 22px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#f5f5f3;letter-spacing:.42em;animation:up .7s cubic-bezier(0.16,1,0.3,1) 1.6s backwards}
-.sub{font:600 14px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#a7a7ad;letter-spacing:.5em;animation:up .7s cubic-bezier(0.16,1,0.3,1) 1.75s backwards}
-@keyframes land{from{opacity:0;transform:translateY(26px) scale(1.02);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes punch{from{transform:scaleX(0)}}
-@keyframes ramp{from{transform:scaleX(0)}}
-@keyframes shrink{to{transform:scaleX(0);opacity:0}}
-@keyframes fadeout{to{opacity:0}}
-@keyframes flash{0%{opacity:0}15%{opacity:1}100%{opacity:.55}}
-@keyframes sweep{from{transform:translateX(-400px)}to{transform:translateX(1500px)}}
-@keyframes up{from{opacity:0;transform:translateY(10px)}}
-@media (prefers-reduced-motion:reduce){.trk,.fill{display:none}.sw{display:none}}
+.word{fill:#f5f5f3}
+.lh{animation:inl .9s cubic-bezier(0.16,1,0.3,1) .62s backwards}
+.rh{animation:inr .9s cubic-bezier(0.16,1,0.3,1) .62s backwards}
+.shake{animation:shake .32s linear .6s}
+.blade{fill:#ff2e3f;transform-box:fill-box;transform-origin:top;animation:strike .55s cubic-bezier(.9,0,.6,1) .08s backwards}
+.g{transform-box:fill-box;transform-origin:center;animation:charge 1.6s cubic-bezier(.7,0,.3,1) backwards}
+.fl{fill:#ff2e3f;opacity:0;animation:flash .5s ease-out .6s}
+.wh{fill:#fff;opacity:0;animation:flash2 .35s ease-out .6s}
+.sw{animation:sweep 1s cubic-bezier(.6,0,.4,1) 1.5s backwards}
+.cap{font:800 21px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#f5f5f3;letter-spacing:.42em;animation:track 1s cubic-bezier(0.16,1,0.3,1) 1.05s backwards}
+.sub{font:600 14px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#a7a7ad;letter-spacing:.5em;animation:fade .8s ease-out 1.35s backwards}
+@keyframes strike{from{transform:scaleY(0)}}
+@keyframes inl{from{transform:translateX(-90px);opacity:0;filter:blur(14px)}}
+@keyframes inr{from{transform:translateX(90px);opacity:0;filter:blur(14px)}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translate(-5px,3px)}40%{transform:translate(4px,-3px)}60%{transform:translate(-3px,2px)}80%{transform:translate(2px,-1px)}}
+@keyframes charge{0%{opacity:0;transform:scale(.4)}40%{opacity:.35;transform:scale(.7)}45%{opacity:1;transform:scale(1.15)}100%{opacity:.6;transform:none}}
+@keyframes flash{0%{opacity:.22}100%{opacity:0}}
+@keyframes flash2{0%{opacity:0.18}100%{opacity:0}}
+@keyframes sweep{from{transform:translateX(-300px)}to{transform:translateX(1500px)}}
+@keyframes track{from{opacity:0;letter-spacing:1.1em}}
+@keyframes fade{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><defs>
 <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff2e3f" stop-opacity="0.4"/><stop offset="1" stop-color="#ff2e3f" stop-opacity="0"/></radialGradient>
-<linearGradient id="band" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<clipPath id="word"><path transform="translate(225 92)" d="M0 0H112L150 38V78L124 100L150 160H108L86 110H38V160H0ZM38 36H100L112 48V66L100 76H38Z" fill-rule="evenodd"/><path transform="translate(405 92)" d="M38 0H122L160 38V122L122 160H38L0 122V38ZM54 38H106L122 54V106L106 122H54L38 106V54Z" fill-rule="evenodd"/><path transform="translate(595 92)" d="M0 160V0H44L95 70L146 0H190V160H152V62L95 138L38 62V160Z" fill-rule="evenodd"/><path transform="translate(815 92)" d="M0 160V38L38 0H122L160 38V160H122V108H38V160ZM38 54L54 38H106L122 54V72H38Z" fill-rule="evenodd"/></clipPath>
+<linearGradient id="band" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="lc"><path d="M0 0H590.3L530.3 440H0Z"/></clipPath>
+<clipPath id="rc"><path d="M624.3 0H1200V440H564.3Z"/></clipPath>
+<clipPath id="wc"><path transform="translate(191.8 96) scale(1.62)" d="M0 0H60A33 33 0 0 1 60 66H62L96 100H64L32 66H26V100H0ZM26 24H60A9 9 0 0 1 60 42H26Z" fill-rule="evenodd"/><path transform="translate(379.7 96) scale(1.62)" d="M50 0A50 50 0 1 1 49.99 0ZM50 26A24 24 0 1 0 50.01 26Z" fill-rule="evenodd"/><path transform="translate(613.0 96) scale(1.62)" d="M0 100V0H28L60 50L92 0H120V100H94V44L68 84H52L26 44V100Z" fill-rule="evenodd"/><path transform="translate(839.8 96) scale(1.62)" d="M0 100L38 0H66L104 100H76L69 80H35L28 100ZM42 58H62L52 30Z" fill-rule="evenodd"/></clipPath>
 </defs>
 <rect width="1200" height="440" rx="18" fill="#08080a"/>
-<ellipse class="g" cx="600.0" cy="172" rx="520" ry="200" fill="url(#glow)"/>
-<rect class="trk" x="225" y="170" width="750" height="4"/>
-<rect class="fill" x="225" y="170" width="750" height="4"/>
-<g class="l" style="animation-delay:0.95s"><path transform="translate(225 92)" d="M0 0H112L150 38V78L124 100L150 160H108L86 110H38V160H0ZM38 36H100L112 48V66L100 76H38Z" fill-rule="evenodd"/></g><g class="l" style="animation-delay:1.04s"><path transform="translate(405 92)" d="M38 0H122L160 38V122L122 160H38L0 122V38ZM54 38H106L122 54V106L106 122H54L38 106V54Z" fill-rule="evenodd"/></g><g class="l" style="animation-delay:1.13s"><path transform="translate(595 92)" d="M0 160V0H44L95 70L146 0H190V160H152V62L95 138L38 62V160Z" fill-rule="evenodd"/></g><g class="l" style="animation-delay:1.22s"><path transform="translate(815 92)" d="M0 160V38L38 0H122L160 38V160H122V108H38V160ZM38 54L54 38H106L122 54V72H38Z" fill-rule="evenodd"/></g>
-<rect class="bar" x="853" y="164" width="84" height="36"/>
-<g clip-path="url(#word)"><rect class="sw" x="0" y="82" width="180" height="180" fill="url(#band)" transform="skewX(-20)" opacity="0.55"/></g>
-<text class="cap" x="609.0" y="324" text-anchor="middle">AGENT-LED GAME DEVELOPMENT STUDIO</text>
-<text class="sub" x="607.0" y="358" text-anchor="middle">TEXAS</text>
+<ellipse class="g" cx="577" cy="177" rx="540" ry="210" fill="url(#glow)"/>
+<g class="shake">
+<g class="word" clip-path="url(#lc)"><g class="lh"><path transform="translate(191.8 96) scale(1.62)" d="M0 0H60A33 33 0 0 1 60 66H62L96 100H64L32 66H26V100H0ZM26 24H60A9 9 0 0 1 60 42H26Z" fill-rule="evenodd"/><path transform="translate(379.7 96) scale(1.62)" d="M50 0A50 50 0 1 1 49.99 0ZM50 26A24 24 0 1 0 50.01 26Z" fill-rule="evenodd"/><path transform="translate(613.0 96) scale(1.62)" d="M0 100V0H28L60 50L92 0H120V100H94V44L68 84H52L26 44V100Z" fill-rule="evenodd"/><path transform="translate(839.8 96) scale(1.62)" d="M0 100L38 0H66L104 100H76L69 80H35L28 100ZM42 58H62L52 30Z" fill-rule="evenodd"/></g></g>
+<g class="word" clip-path="url(#rc)"><g class="rh"><path transform="translate(191.8 96) scale(1.62)" d="M0 0H60A33 33 0 0 1 60 66H62L96 100H64L32 66H26V100H0ZM26 24H60A9 9 0 0 1 60 42H26Z" fill-rule="evenodd"/><path transform="translate(379.7 96) scale(1.62)" d="M50 0A50 50 0 1 1 49.99 0ZM50 26A24 24 0 1 0 50.01 26Z" fill-rule="evenodd"/><path transform="translate(613.0 96) scale(1.62)" d="M0 100V0H28L60 50L92 0H120V100H94V44L68 84H52L26 44V100Z" fill-rule="evenodd"/><path transform="translate(839.8 96) scale(1.62)" d="M0 100L38 0H66L104 100H76L69 80H35L28 100ZM42 58H62L52 30Z" fill-rule="evenodd"/></g></g>
+<path class="blade" d="M597.3 58H617.3L557.3 282.0H537.3Z"/>
+<g clip-path="url(#wc)"><rect class="sw" x="0" y="76" width="160" height="202" fill="url(#band)" transform="skewX(-17)" opacity="0.5"/></g>
+</g>
+<rect class="fl" width="1200" height="440" rx="18"/>
+<rect class="wh" width="1200" height="440" rx="18"/>
+<text class="cap" x="609.0" y="320.0" text-anchor="middle">AGENT-LED GAME DEVELOPMENT STUDIO</text>
+<text class="sub" x="607.0" y="354.0" text-anchor="middle">TEXAS</text>
 </svg>
