@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title">
-<title id="title">ROMA: a game studio building its own game development system, then the games</title>
+<title id="title">ROMA: an agent-led game development studio building its own game development system, then the games</title>
 <style>
 .t{fill:#14181d;animation:drop .7s cubic-bezier(0.16,1,0.3,1) backwards,glint 9s linear infinite}
 .c{fill:#c2410c;animation:place .5s cubic-bezier(0.16,1,0.3,1) 1.55s backwards,blink 1.1s steps(1) 2.1s infinite}
@@ -18,6 +18,6 @@
 <rect class="c" x="720" y="200" width="20" height="20" rx="3"/>
 <g class="f">
 <text class="tag" x="72" y="286">We build our own game development system, then our games.</text>
-<text class="sub" x="72" y="320">Game studio in Texas · version control, studio app and agent evals, made in-house</text>
+<text class="sub" x="72" y="320">An agent-led game development studio in Texas · our own version control, studio app and agent evals</text>
 </g>
 </svg>

@@ -70,14 +70,14 @@ def banner(t):
 @media (prefers-reduced-motion:reduce){{.t,.c,.f{{animation:none}}}}
 """
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="title">
-<title id="title">ROMA: a game studio building its own game development system, then the games</title>
+<title id="title">ROMA: an agent-led game development studio building its own game development system, then the games</title>
 <style>{css}</style>
 <rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="16" fill="{t['bg']}" stroke="{t['edge']}"/>
 <g>{''.join(rects)}</g>
 <rect class="c" x="{cx}" y="{cy}" width="{tile}" height="{tile}" rx="3"/>
 <g class="f">
 <text class="tag" x="{x0}" y="{y0 + 7*cell + 62}">We build our own game development system, then our games.</text>
-<text class="sub" x="{x0}" y="{y0 + 7*cell + 96}">Game studio in Texas · version control, studio app and agent evals, made in-house</text>
+<text class="sub" x="{x0}" y="{y0 + 7*cell + 96}">An agent-led game development studio in Texas · our own version control, studio app and agent evals</text>
 </g>
 </svg>
 """

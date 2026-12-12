@@ -1,12 +1,12 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" width="100%" alt="ROMA, spelled in blocks that drop into place. We build our own game development system, then our games.">
+  <img src="assets/banner-light.svg" width="100%" alt="ROMA, an agent-led game development studio, spelled in blocks that drop into place. We build our own game development system, then our games.">
 </picture>
 
-**ROMA is a game development studio in Texas.** We are building our own
-game development system first, and then making games with it, from small
-ones up to the largest scale. AI agents do most of the work, and every
-change is tested and reviewed before it lands.
+**ROMA is an agent-led game development studio in Texas.** We are building
+our own game development system first, and then making games with it, from
+small ones up to the largest scale. Every change is tested and reviewed
+before it lands.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/system-dark.svg">
