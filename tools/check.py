@@ -32,9 +32,9 @@ def errors():
     with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
         make_assets.OUT = Path(tmp) / "assets"
         make_assets.main()
-        want = {str(p.relative_to(tmp)): p.read_bytes() for p in Path(tmp).rglob("*") if p.is_file()}
+        want = {p.relative_to(tmp).as_posix(): p.read_bytes() for p in Path(tmp).rglob("*") if p.is_file()}
     pngs = {n.replace(".svg", ".png") for n in want if n.endswith(".svg")}
-    have = {str(p.relative_to(PROFILE)) for p in PROFILE.rglob("*") if p.is_file()}
+    have = {p.relative_to(PROFILE).as_posix() for p in PROFILE.rglob("*") if p.is_file()}
     out = [f"{n}: not what make_assets.py writes" for n in sorted(want)
            if n not in have or (PROFILE / n).read_bytes() != want[n]]
     out += [f"{n}: missing, or not a whole PNG 1200 pixels wide" for n in sorted(pngs) if not whole_png(PROFILE / n)]
