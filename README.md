@@ -17,3 +17,5 @@ confirmed by GitHub), and ends with plain text links, which show
 even where no picture does. `main` is in those addresses, so a branch shows
 `main`'s pictures. Keep the SVG sources first in each `<picture>`: for people
 who fix GitHub's theme, it drops the width test and takes the first match.
+
+Check: `python3 tools/check.py`, which CI runs.
