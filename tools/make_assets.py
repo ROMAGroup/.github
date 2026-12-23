@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Writes the org profile's animated SVGs (profile/assets/*.svg).
+"""Writes the org profile: profile/README.md and its animated SVGs
+(profile/assets/*.svg). make_pngs.mjs then writes a still PNG of each SVG.
 
 Standard library only. Run from the repo root: python3 tools/make_assets.py
 Every SVG is self-contained: no scripts, no external fonts or images, CSS
@@ -278,12 +279,50 @@ def card(t, name, lines, tag, motif):
     return svg(w, h, f"{name}: {' '.join(lines)} Open the repository.", css, body)
 
 
+# The page: per picture, the repo it opens, the name in the text link (the
+# hero has none), its width and what it says to someone who can't see it.
+PAGE = [
+    ("hero", "About", "", "100%", "ROMA, agent-led game development studio, Texas"),
+    ("card-sourcecontrol", "SourceControl", "SourceControl", "49%", "SourceControl: version control built for AI agents; private files stay encrypted. Source-available."),
+    ("card-driftlight", "Driftlight", "Driftlight", "49%", "Driftlight: fast 2D fighter on an arena you dig and build mid-fight. Source-available."),
+    ("card-dashboard", "Dashboard", "Dashboard", "49%", "Dashboard: the studio app. Open source, Apache-2.0."),
+    ("card-agentevals", "AgentEvals", "AgentEvals", "49%", "AgentEvals: benchmarks AI agents on studio work. Open source, BSD-2."),
+    ("card-handbook", "DevelopmentHandbook", "Handbook", "49%", "Handbook: how every ROMA repo is built. Open source, BSD-2."),
+    ("card-about", "About", "About", "49%", "About: what ROMA is, its priorities and decisions. Open source, BSD-2."),
+]
+ORG = "https://github.com/ROMAGroup/"
+# Full addresses: the GitHub app doesn't seem to find relative ones here.
+RAW = "https://raw.githubusercontent.com/ROMAGroup/.github/main/profile/assets/"
+
+
+def picture(slug, repo, width, alt):
+    """A mouse means a computer: it gets the animated SVG at any window size.
+    Phones and tablets get the PNG, because the app may not draw SVGs. The
+    SVGs come first: for people who fix GitHub's theme, GitHub drops the
+    pointer test and the first match wins."""
+    u = RAW + slug
+    return (f'<a href="{ORG}{repo}"><picture>'
+            f'<source media="(prefers-color-scheme: dark) and (pointer: fine)" srcset="{u}-dark.svg">'
+            f'<source media="(prefers-color-scheme: light) and (pointer: fine)" srcset="{u}-light.svg">'
+            f'<source media="(prefers-color-scheme: dark)" srcset="{u}-dark.png">'
+            f'<img src="{u}-light.png" width="{width}" alt="{alt}"></picture></a>')
+
+
+def page():
+    hero_, *cards = [picture(slug, repo, width, alt) for slug, repo, _, width, alt in PAGE]
+    # Text shows even where no picture does.
+    links = " ·\n".join(f'<a href="{ORG}{repo}">{name}</a>' for _, repo, name, _, _ in PAGE if name)
+    return (f'<p align="center">\n{hero_}\n</p>\n\n<p align="center">\n' + "\n".join(cards)
+            + f'\n</p>\n\n<p align="center"><sub>\n{links}\n</sub></p>\n')
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    (OUT.parent / "README.md").write_text(page(), encoding="utf-8")
     for theme, t in THEMES.items():
-        (OUT / f"hero-{theme}.svg").write_text(hero(t))
+        (OUT / f"hero-{theme}.svg").write_text(hero(t), encoding="utf-8")
         for slug, name, lines, tag, motif in CARDS:
-            (OUT / f"card-{slug}-{theme}.svg").write_text(card(t, name, lines, tag, motif))
+            (OUT / f"card-{slug}-{theme}.svg").write_text(card(t, name, lines, tag, motif), encoding="utf-8")
     for p in sorted(OUT.glob("*.svg")):
         print(f"{p.name}: {p.stat().st_size} bytes")
 
