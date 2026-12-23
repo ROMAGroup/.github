@@ -8,3 +8,7 @@ The animated pictures (a hero and one linked card per repo) in `profile/assets/`
 the SVGs. Each SVG is self-contained (CSS animation, system fonts, no
 scripts or external files) because GitHub shows README images through
 `<img>`, and it has a reduced-motion path.
+
+Every change is a pull request with a recorded review that passed, as in every
+ROMA repo:
+[review-before-merge.md](https://github.com/ROMAGroup/DevelopmentHandbook/blob/main/standards/review-before-merge.md).
