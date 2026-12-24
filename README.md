@@ -15,3 +15,9 @@ changes, run `tools/make_pngs.mjs` too (its header says how). The picture
 addresses name `main`, so a branch shows `main`'s pictures.
 
 Check: `python3 tools/check.py`, which CI runs.
+
+Every change is a pull request with a recorded review that passed, as in every
+ROMA repo:
+[review-before-merge.md](https://github.com/ROMAGroup/DevelopmentHandbook/blob/main/standards/review-before-merge.md).
+
+BSD 2-Clause, like [About](https://github.com/ROMAGroup/About): see [LICENSE](LICENSE).
