@@ -9,14 +9,15 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
-  # The shared repo-standard job waits for DevelopmentHandbook issue #104.
+  repo-standard:
+    uses: ROMAGroup/DevelopmentHandbook/.github/workflows/repo-standard.yml@main
   page:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - run: python3 tools/check.py
   budget:
-    needs: [page]
+    needs: [repo-standard, page]
     if: ${{ !cancelled() }}
     permissions:
       actions: read
